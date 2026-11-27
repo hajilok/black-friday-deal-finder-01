@@ -7,7 +7,7 @@ export const CATALOG_META = {
   brand: 'TagFloor',
   event: 'Black Friday & Cyber Monday 2026',
   checkedBatchUtc: '2026-11-27T07:42:00Z',
-  totalRetailersTracked: 11,
+  totalRetailersTracked: 18,
 };
 
 export const VERIFIED_DEALS = [
@@ -271,7 +271,7 @@ export const VERIFIED_DEALS = [
     typicalPrice: 699.00,
     allTimeLow: 599.00,
     verdict: 'strong-buy',
-    evidence: 'Reverses Apple’s 2026 $100 hike back to launch MSRP; beats Best Buy/Target ($649.99) by $50.',
+    evidence: 'Reverses Apple’s 2026 $100 hike back to launch MSRP; beats Best Buy/Walmart ($649.99) by $50.',
     condition: 'Excluded from Apple Store GC event',
     promoCode: '',
     checkedAt: '2026-11-27T07:42:00Z',
@@ -798,7 +798,7 @@ export const VERIFIED_DEALS = [
     typicalPrice: 249.99,
     allTimeLow: 191.00,
     verdict: 'strong-buy',
-    evidence: 'Saves $59 (24% off) on Garmin’s AMOLED runner — beats Best Buy/Target ($199.99) by $9.',
+    evidence: 'Saves $59 (24% off) on Garmin’s AMOLED runner — beats Best Buy/Walmart ($199.99) by $9.',
     condition: 'No code needed',
     promoCode: '',
     checkedAt: '2026-11-27T07:41:00Z',

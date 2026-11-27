@@ -11,7 +11,7 @@ An entry for the [make.fun Black Friday deal finder bounty](https://make.fun/r/4
 - **61 Live-Verified Nov 27, 2026 Deals** across 8 categories (Audio, Laptops & Tablets, TVs & Monitors, Gaming, Smart Home & Wearables, Kitchen & Coffee, Home & Vacuums, Gifts & Fitness) — every deal displays product model, store, sale price, usual/list price, verified discount %, check timestamp (UTC), cited source, promo codes/conditions, and direct store links.
 - **4-Tier Honest Price-Floor Verdicts (`All-Time Low`, `Strong Buy`, `Routine Sale`, `Inflated MSRP`)** with visual price-floor meters comparing today's price against both 90-day typical street price and historical lows.
 - **42 Cross-Store Price Comparisons** comparing identical products across Amazon, Best Buy, Walmart, Target, Kohl's, Williams Sonoma, B&H, Dell, and direct brand stores — including net-price calculations for gift-card and cash-back perks.
-- **Instant Multi-Facet Filtering & Sorting** (persistent desktop facet rail + compact phone controls for search, verdict, minimum discount, category, retailer, and cross-store-only toggle) with zero external runtime network requests and a ~5.6 KB gzipped first load.
+- **Instant Multi-Facet Filtering & Sorting** (persistent desktop facet rail + compact phone controls for search, verdict, minimum discount, category, retailer, and cross-store-only toggle) with zero external runtime network requests and a `6,922`-byte (`~6.8 KiB`) gzipped 3-file first load.
 
 ## Run Locally
 
