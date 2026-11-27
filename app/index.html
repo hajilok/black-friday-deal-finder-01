@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FloorCheck — Black Friday 2026 Verified Deal Finder</title>
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <div class="shell masthead-inner">
+    <a class="brand" href="#/">
+      <svg class="brand-mark" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
+        <rect x="2" y="2" width="24" height="24" rx="6" fill="#10B981"/>
+        <path d="M8 10h12M8 15h8M8 20h12" stroke="#0B1220" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="19.5" cy="15" r="2.3" fill="#0B1220"/>
+      </svg>
+      <span class="brand-copy">
+        <strong class="brand-name">FloorCheck</strong>
+        <span class="brand-sub">Black Friday &amp; Cyber Monday 2026 Deal Audit</span>
+      </span>
+    </a>
+    <div class="masthead-right">
+      <span id="batch-stamp" class="batch-stamp">Checked Nov 27, 07:42 UTC</span>
+      <span class="method-tag">True lows vs. routine &amp; inflated MSRP</span>
+    </div>
+  </div>
+</header>
+
+<section class="toolbar-band" aria-label="Deal filters and search">
+  <div class="shell">
+    <div id="kpi-strip" class="kpi-strip" role="group" aria-label="Quick verdict filters"></div>
+
+    <div class="controls-grid">
+      <label class="ctrl ctrl-search">
+        <span class="sr-only">Search deals</span>
+        <input id="search-input" type="search" placeholder="Search products, models, stores, promo codes…" autocomplete="off">
+      </label>
+
+      <label class="ctrl">
+        <span class="ctrl-label">Category</span>
+        <select id="category-select" aria-label="Filter by category">
+          <option value="all">All Categories</option>
+        </select>
+      </label>
+
+      <label class="ctrl">
+        <span class="ctrl-label">Store</span>
+        <select id="store-select" aria-label="Filter by store">
+          <option value="all">All Stores</option>
+        </select>
+      </label>
+
+      <label class="ctrl">
+        <span class="ctrl-label">Min Discount</span>
+        <select id="discount-select" aria-label="Minimum discount">
+          <option value="0">Any discount</option>
+          <option value="20">20%+ off</option>
+          <option value="30">30%+ off</option>
+          <option value="40">40%+ off</option>
+          <option value="50">50%+ off</option>
+        </select>
+      </label>
+
+      <label class="ctrl">
+        <span class="ctrl-label">Verdict</span>
+        <select id="verdict-select" aria-label="Filter by deal verdict">
+          <option value="all">All verdicts</option>
+          <option value="all-time-low">All-Time Low only</option>
+          <option value="strong-buy">Strong Buy only</option>
+          <option value="warnings">Routine &amp; Inflated warnings</option>
+          <option value="routine-sale">Routine Sale only</option>
+          <option value="inflated-msrp">Inflated MSRP only</option>
+        </select>
+      </label>
+
+      <label class="ctrl">
+        <span class="ctrl-label">Sort</span>
+        <select id="sort-select" aria-label="Sort deals">
+          <option value="score">Best Deal Score</option>
+          <option value="discount">Biggest % Off</option>
+          <option value="savings">Biggest $ Saved</option>
+          <option value="compare">Cross-Store First</option>
+          <option value="price-asc">Lowest Price</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="status-line">
+      <div id="results-summary" class="results-summary" aria-live="polite">Loading checked deals…</div>
+      <div id="active-chips" class="active-chips" hidden></div>
+    </div>
+  </div>
+</section>
+
+<main class="shell main-content">
+  <section id="deals-grid" class="deals-grid" aria-label="Verified Black Friday deals"></section>
+</main>
+
+<div id="audit-drawer" class="drawer-backdrop" hidden></div>
+
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <span><strong>FloorCheck</strong> · Static offline-first Black Friday 2026 deal audit. Every price checked Nov 27, 2026 UTC against live retailers &amp; cited trackers.</span>
+    <span>Prices &amp; stock can change at retailers; always confirm checkout totals and bonus terms.</span>
+  </div>
+</footer>
+</body>
+</html>

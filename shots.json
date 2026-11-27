@@ -1,0 +1,31 @@
+[
+  {
+    "file": "1-deals-board.jpg",
+    "path": "#/",
+    "viewport": { "width": 1280, "height": 800 },
+    "actions": []
+  },
+  {
+    "file": "2-filtered-compare.jpg",
+    "path": "#/",
+    "viewport": { "width": 1280, "height": 800 },
+    "actions": [
+      { "type": "select", "selector": "#category-select", "value": "Gaming" },
+      { "type": "click", "selector": "[data-audit-id=\"meta-quest-3s-128\"]" }
+    ]
+  },
+  {
+    "file": "3-honest-warnings.jpg",
+    "path": "#/",
+    "viewport": { "width": 1280, "height": 800 },
+    "actions": [
+      { "type": "click", "selector": "[data-kpi=\"warnings\"]" }
+    ]
+  },
+  {
+    "file": "4-mobile-phone.jpg",
+    "path": "#/",
+    "viewport": { "width": 390, "height": 844 },
+    "actions": []
+  }
+]
