@@ -1,4 +1,4 @@
-// FloorCheck entry hand-in script for black-friday-deal-finder-01 (Node 22 stdlib only).
+// TagFloor entry hand-in script for black-friday-deal-finder-01 (Node 22 stdlib only).
 // Copies static site assets (`app/`) and verified browser captures (`screenshots/`) into
 // the output directory (`MAKEFUN_OUTPUT_DIR` or `/output`) and emits canonical `dossier.json`.
 

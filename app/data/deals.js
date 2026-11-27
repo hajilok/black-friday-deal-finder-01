@@ -4,7 +4,7 @@
 // exact check timestamp, cited source, shopper condition/code, and store link.
 
 export const CATALOG_META = {
-  brand: 'FloorCheck',
+  brand: 'TagFloor',
   event: 'Black Friday & Cyber Monday 2026',
   checkedBatchUtc: '2026-11-27T07:42:00Z',
   totalRetailersTracked: 11,
@@ -217,7 +217,7 @@ export const VERIFIED_DEALS = [
   // ==================== LAPTOPS & TABLETS ====================
   {
     id: 'macbook-air-13-m5',
-    title: 'Apple MacBook Air 13" (M5, 16GB RAM, 512GB SSD)',
+    title: 'Apple MacBook Air 13" (M5, 16GB/512GB)',
     model: 'M5-13-512',
     category: 'Laptops & Tablets',
     store: 'Amazon',

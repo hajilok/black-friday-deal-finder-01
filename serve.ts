@@ -1,4 +1,4 @@
-// Local static HTTP preview server for FloorCheck (`app/`), Node 22 standard library only.
+// Local static HTTP preview server for TagFloor (`app/`), Node 22 standard library only.
 // Usage: `node serve.ts [--port 8080]`
 
 import { createReadStream, statSync } from 'node:fs';
@@ -67,5 +67,5 @@ createServer((req, res) => {
     res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' }).end('Not found');
   }
 }).listen(port, '127.0.0.1', () => {
-  console.log(`FloorCheck preview server listening on http://127.0.0.1:${port}`);
+  console.log(`TagFloor preview server listening on http://127.0.0.1:${port}`);
 });

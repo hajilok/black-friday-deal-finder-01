@@ -3,108 +3,76 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FloorCheck — Black Friday 2026 Verified Deal Finder</title>
-<link rel="stylesheet" href="styles.css">
-<script type="module" src="app.js"></script>
+<title>TagFloor — Black Friday 2026 Verified Price Floor Index</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
 </head>
 <body>
 <header class="masthead">
-  <div class="shell masthead-inner">
+  <div class="masthead-inner">
     <a class="brand" href="#/">
-      <svg class="brand-mark" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
-        <rect x="2" y="2" width="24" height="24" rx="6" fill="#10B981"/>
-        <path d="M8 10h12M8 15h8M8 20h12" stroke="#0B1220" stroke-width="2.4" stroke-linecap="round"/>
-        <circle cx="19.5" cy="15" r="2.3" fill="#0B1220"/>
+      <svg class="brand-mark" viewBox="0 0 28 28" width="26" height="26" aria-hidden="true">
+        <rect x="1.5" y="1.5" width="25" height="25" rx="6" fill="#EA580C"/>
+        <path d="M7.5 9h13M14 9v11.5M9.5 20.5h9" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
       </svg>
-      <span class="brand-copy">
-        <strong class="brand-name">FloorCheck</strong>
-        <span class="brand-sub">Black Friday &amp; Cyber Monday 2026 Deal Audit</span>
-      </span>
+      <strong class="brand-name">TagFloor</strong>
+      <span class="brand-sub">Black Friday 2026 Verified Price Floor Index</span>
     </a>
-    <div class="masthead-right">
-      <span id="batch-stamp" class="batch-stamp">Checked Nov 27, 07:42 UTC</span>
-      <span class="method-tag">True lows vs. routine &amp; inflated MSRP</span>
-    </div>
+    <div id="masthead-stats" class="masthead-stats" aria-label="Catalog verification summary"></div>
   </div>
 </header>
 
-<section class="toolbar-band" aria-label="Deal filters and search">
-  <div class="shell">
-    <div id="kpi-strip" class="kpi-strip" role="group" aria-label="Quick verdict filters"></div>
+<div class="workspace">
+  <aside id="filter-rail" class="filter-rail" aria-label="Filter deals"></aside>
 
-    <div class="controls-grid">
-      <label class="ctrl ctrl-search">
-        <span class="sr-only">Search deals</span>
-        <input id="search-input" type="search" placeholder="Search products, models, stores, promo codes…" autocomplete="off">
-      </label>
+  <main class="main-column">
+    <div class="toolbar">
+      <div class="toolbar-row">
+        <label class="search-box">
+          <span class="search-icon" aria-hidden="true">&#x2315;</span>
+          <span class="sr-only">Search Black Friday deals</span>
+          <input id="search-input" type="search" placeholder="Search 61 deals, stores, codes…" autocomplete="off">
+        </label>
+        <label class="sort-wrap desktop-only">
+          <span class="sort-label">Sort</span>
+          <select id="sort-select" aria-label="Sort deals">
+            <option value="score">Best Floor Score</option>
+            <option value="discount">Biggest % Off</option>
+            <option value="savings">Biggest $ Saved</option>
+            <option value="price-asc">Price Low–High</option>
+            <option value="warnings">Traps &amp; Warnings</option>
+          </select>
+        </label>
+        <div id="results-count" class="results-count" aria-live="polite">Loading…</div>
+      </div>
 
-      <label class="ctrl">
-        <span class="ctrl-label">Category</span>
-        <select id="category-select" aria-label="Filter by category">
-          <option value="all">All Categories</option>
+      <div id="mobile-verdicts" class="mobile-verdicts mobile-only" role="group" aria-label="Quick verdict filters"></div>
+      <div class="mobile-selects mobile-only">
+        <select id="mobile-category" aria-label="Filter by category"></select>
+        <select id="mobile-store" aria-label="Filter by retailer"></select>
+        <select id="mobile-discount" aria-label="Filter by minimum discount"></select>
+        <select id="mobile-sort" aria-label="Sort deals">
+          <option value="score">Top Score</option>
+          <option value="discount">% Off</option>
+          <option value="savings">$ Saved</option>
+          <option value="price-asc">Lowest $</option>
+          <option value="warnings">Traps</option>
         </select>
-      </label>
+      </div>
 
-      <label class="ctrl">
-        <span class="ctrl-label">Store</span>
-        <select id="store-select" aria-label="Filter by store">
-          <option value="all">All Stores</option>
-        </select>
-      </label>
-
-      <label class="ctrl">
-        <span class="ctrl-label">Min Discount</span>
-        <select id="discount-select" aria-label="Minimum discount">
-          <option value="0">Any discount</option>
-          <option value="20">20%+ off</option>
-          <option value="30">30%+ off</option>
-          <option value="40">40%+ off</option>
-          <option value="50">50%+ off</option>
-        </select>
-      </label>
-
-      <label class="ctrl">
-        <span class="ctrl-label">Verdict</span>
-        <select id="verdict-select" aria-label="Filter by deal verdict">
-          <option value="all">All verdicts</option>
-          <option value="all-time-low">All-Time Low only</option>
-          <option value="strong-buy">Strong Buy only</option>
-          <option value="warnings">Routine &amp; Inflated warnings</option>
-          <option value="routine-sale">Routine Sale only</option>
-          <option value="inflated-msrp">Inflated MSRP only</option>
-        </select>
-      </label>
-
-      <label class="ctrl">
-        <span class="ctrl-label">Sort</span>
-        <select id="sort-select" aria-label="Sort deals">
-          <option value="score">Best Deal Score</option>
-          <option value="discount">Biggest % Off</option>
-          <option value="savings">Biggest $ Saved</option>
-          <option value="compare">Cross-Store First</option>
-          <option value="price-asc">Lowest Price</option>
-        </select>
-      </label>
-    </div>
-
-    <div class="status-line">
-      <div id="results-summary" class="results-summary" aria-live="polite">Loading checked deals…</div>
       <div id="active-chips" class="active-chips" hidden></div>
     </div>
-  </div>
-</section>
 
-<main class="shell main-content">
-  <section id="deals-grid" class="deals-grid" aria-label="Verified Black Friday deals"></section>
-</main>
+    <section id="deals-list" class="deals-list" aria-label="Verified Black Friday 2026 deals"></section>
 
-<div id="audit-drawer" class="drawer-backdrop" hidden></div>
+    <footer class="site-footer">
+      <span><strong>TagFloor</strong> · 100% static offline deal audit · Prices checked Nov 27, 2026 UTC against live retailers &amp; cited trackers.</span>
+      <span>Verify checkout total &amp; gift-card terms at the retailer before ordering.</span>
+    </footer>
+  </main>
+</div>
 
-<footer class="site-footer">
-  <div class="shell footer-inner">
-    <span><strong>FloorCheck</strong> · Static offline-first Black Friday 2026 deal audit. Every price checked Nov 27, 2026 UTC against live retailers &amp; cited trackers.</span>
-    <span>Prices &amp; stock can change at retailers; always confirm checkout totals and bonus terms.</span>
-  </div>
-</footer>
+<div id="audit-backdrop" class="audit-backdrop" hidden></div>
 </body>
 </html>

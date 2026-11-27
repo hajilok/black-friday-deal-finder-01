@@ -1,25 +1,30 @@
 [
   {
-    "file": "1-deals-board.jpg",
+    "file": "1-deals-desk.jpg",
     "path": "#/",
-    "viewport": { "width": 1280, "height": 800 },
+    "viewport": { "width": 1200, "height": 750 },
     "actions": []
   },
   {
-    "file": "2-filtered-compare.jpg",
+    "file": "2-filtered-audit.jpg",
     "path": "#/",
-    "viewport": { "width": 1280, "height": 800 },
+    "viewport": { "width": 1200, "height": 750 },
     "actions": [
-      { "type": "select", "selector": "#category-select", "value": "Gaming" },
-      { "type": "click", "selector": "[data-audit-id=\"meta-quest-3s-128\"]" }
+      { "type": "click", "selector": "[data-action=\"verdict\"][data-value=\"all-time-low\"]" },
+      { "type": "click", "selector": "[data-action=\"store\"][data-value=\"Target\"]" },
+      { "type": "click", "selector": "[data-action=\"compare-only\"]" },
+      { "type": "click", "selector": "[data-audit-id=\"meta-quest-3s-128\"]" },
+      { "type": "scroll", "y": 0 }
     ]
   },
   {
     "file": "3-honest-warnings.jpg",
     "path": "#/",
-    "viewport": { "width": 1280, "height": 800 },
+    "viewport": { "width": 1200, "height": 750 },
     "actions": [
-      { "type": "click", "selector": "[data-kpi=\"warnings\"]" }
+      { "type": "click", "selector": "[data-action=\"verdict\"][data-value=\"inflated-msrp\"]" },
+      { "type": "click", "selector": "[data-action=\"verdict\"][data-value=\"routine-sale\"]" },
+      { "type": "select", "selector": "#sort-select", "value": "warnings" }
     ]
   },
   {
