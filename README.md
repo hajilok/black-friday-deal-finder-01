@@ -6,12 +6,12 @@
 
 An entry for the [make.fun Black Friday deal finder bounty](https://make.fun/r/41fw6r6c) (`black-friday-deal-finder-01`).
 
-**TagFloor** is a zero-dependency static web app under `app/` built to help Black Friday & Cyber Monday 2026 shoppers tell real price-floor lows apart from routine promotions and inflated MSRP traps:
+**TagFloor** is a zero-dependency static web app under `app/` built to help Black Friday & Cyber Monday 2026 shoppers separate true historical price lows from routine discounts and inflated MSRP traps:
 
-- **61 Live-Verified Nov 27, 2026 Deals** across 8 categories (Audio, Laptops & Tablets, TVs & Monitors, Gaming, Smart Home & Wearables, Kitchen & Coffee, Home & Vacuums, Gifts & Fitness) — every deal displays product model, store, sale price, usual/list price, verified discount %, check timestamp (UTC), cited source, promo codes/conditions, and direct store links.
-- **4-Tier Honest Price-Floor Verdicts (`All-Time Low`, `Strong Buy`, `Routine Sale`, `Inflated MSRP`)** with visual price-floor meters comparing today's price against both 90-day typical street price and historical lows.
-- **42 Cross-Store Price Comparisons** comparing identical products across Amazon, Best Buy, Walmart, Target, Kohl's, Williams Sonoma, B&H, Dell, and direct brand stores — including net-price calculations for gift-card and cash-back perks.
-- **Instant Multi-Facet Filtering & Sorting** (persistent desktop facet rail + compact phone controls for search, verdict, minimum discount, category, retailer, and cross-store-only toggle) with zero external runtime network requests and a `6,922`-byte (`~6.8 KiB`) gzipped 3-file first load.
+- **70 Live-Verified Nov 27, 2026 Deals** across 8 categories (Audio, Laptops & Tablets, TVs & Monitors, Gaming, Smart Home & Wearables, Kitchen & Coffee, Home & Vacuums, Gifts & Fitness) — each with model/SKU, store, sale price, usual/list price, exact discount %, UTC check timestamp, cited source, shopper condition, 8 verified checkout promo codes (with 1-click copy), and direct store links.
+- **4-Tier Honest Price-Floor Verdicts (`All-Time Low`, `Strong Buy`, `Routine Sale`, `Inflated MSRP`)** with inline-SVG price sparklines, a cover Trap Watch alert strip, and a 4-point truthful SVG Price-History Benchmark Chart inside the Audit Drawer.
+- **45 Cross-Store Price Comparisons** comparing identical products across Amazon, Best Buy, Walmart, Target, Newegg, Woot, Kohl's, Williams Sonoma, B&H, Dell, and brand stores — including net-price spreads for gift cards and card perks.
+- **Instant Multi-Facet Search, Filtering, Sorting & Watchlist** (persistent desktop facet rail + responsive mobile controls for search, verdict, minimum discount, category, retailer-synchronized rows, cross-store-only, promo-codes-only, and saved shortlist) with zero external runtime network requests and a **`4,133`-byte (`~4.0 KiB`) gzip-9 3-file first load**.
 
 ## Run Locally
 

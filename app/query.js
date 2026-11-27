@@ -1,8 +1,6 @@
-// Pure multi-facet filtering, cross-filtered live counts, and monotonic sorting for TagFloor.
+// Multi-facet search, store-synchronized offer resolution, live counts, and monotonic sorting.
 
-export const MAJOR_RETAILERS = ['Amazon', 'Best Buy', 'Walmart', 'Target'];
-export const DISCOUNT_STEPS = [0, 20, 30, 40, 50];
-export const VERDICT_ORDER = ['all-time-low', 'strong-buy', 'routine-sale', 'inflated-msrp'];
+import { computeDiscountPct } from './scoring.js';
 
 export function createInitialFilters() {
   return {
@@ -12,108 +10,105 @@ export function createInitialFilters() {
     category: 'all',
     store: 'all',
     compareOnly: false,
+    promoOnly: false,
+    savedOnly: false,
     sort: 'score',
+  };
+}
+
+export function resolveDisplayOffer(deal, storeFilter) {
+  if (!storeFilter || storeFilter === 'all') {
+    return { store: deal.store, price: deal.price, listPct: deal.listPct, url: deal.url, offer: deal.primaryOffer };
+  }
+  const matched = storeFilter === 'other'
+    ? deal.sortedOffers.find((o) => !MAJOR_RETAILERS.includes(o.store))
+    : deal.sortedOffers.find((o) => o.store === storeFilter);
+  if (!matched) {
+    return { store: deal.store, price: deal.price, listPct: deal.listPct, url: deal.url, offer: deal.primaryOffer };
+  }
+  return {
+    store: matched.store,
+    price: matched.price,
+    listPct: computeDiscountPct(matched.price, deal.wasPrice),
+    url: matched.url,
+    offer: matched,
   };
 }
 
 export function matchesStoreFilter(deal, storeFilter) {
   if (storeFilter === 'all') return true;
-  if (storeFilter === 'other') {
-    return deal.allStores.some((s) => !MAJOR_RETAILERS.includes(s));
-  }
+  if (storeFilter === 'other') return deal.allStores.some((s) => !MAJOR_RETAILERS.includes(s));
   return deal.allStores.includes(storeFilter);
 }
 
-export function matchesDealFilters(deal, state, skipFacet = '') {
+export function matchesDealFilters(deal, state, savedIds, skipFacet = '') {
   if (skipFacet !== 'query' && state.query.trim()) {
-    const needle = state.query.trim().toLowerCase();
-    if (!deal.searchBlob.includes(needle)) return false;
+    if (!deal.searchBlob.includes(state.query.trim().toLowerCase())) return false;
   }
-  if (skipFacet !== 'verdict' && state.verdicts.size > 0 && !state.verdicts.has(deal.verdict)) {
-    return false;
+  if (skipFacet !== 'verdict' && state.verdicts.size > 0 && !state.verdicts.has(deal.verdict)) return false;
+  if (skipFacet !== 'category' && state.category !== 'all' && deal.category !== state.category) return false;
+  if (skipFacet !== 'store' && !matchesStoreFilter(deal, state.store)) return false;
+  if (skipFacet !== 'discount' && state.minDiscount > 0) {
+    const active = resolveDisplayOffer(deal, state.store);
+    if (active.listPct < state.minDiscount) return false;
   }
-  if (skipFacet !== 'discount' && state.minDiscount > 0 && deal.listPct < state.minDiscount) {
-    return false;
-  }
-  if (skipFacet !== 'category' && state.category !== 'all' && deal.category !== state.category) {
-    return false;
-  }
-  if (skipFacet !== 'store' && !matchesStoreFilter(deal, state.store)) {
-    return false;
-  }
-  if (skipFacet !== 'compare' && state.compareOnly && deal.storeCount < 2) {
-    return false;
-  }
+  if (skipFacet !== 'compare' && state.compareOnly && deal.storeCount < 2) return false;
+  if (skipFacet !== 'promo' && state.promoOnly && !deal.promoCode) return false;
+  if (skipFacet !== 'saved' && state.savedOnly && !savedIds.has(deal.id)) return false;
   return true;
 }
 
-export function computeFacetCounts(allDeals, state, categories) {
-  const verdictCounts = { all: 0, 'all-time-low': 0, 'strong-buy': 0, 'routine-sale': 0, 'inflated-msrp': 0 };
-  const categoryCounts = { all: 0 };
-  const storeCounts = { all: 0, other: 0 };
-  let comparedCount = 0;
+export function computeFacetCounts(allDeals, state, categories, savedIds) {
+  const verdicts = { all: 0, 'all-time-low': 0, 'strong-buy': 0, 'routine-sale': 0, 'inflated-msrp': 0 };
+  const catCounts = { all: 0 };
+  const stores = { all: 0, other: 0 };
+  let compared = 0;
+  let promo = 0;
 
-  for (const cat of categories) categoryCounts[cat] = 0;
-  for (const r of MAJOR_RETAILERS) storeCounts[r] = 0;
+  for (const cat of categories) catCounts[cat] = 0;
+  for (const r of MAJOR_RETAILERS) stores[r] = 0;
 
   for (const d of allDeals) {
-    if (matchesDealFilters(d, state, 'verdict')) {
-      verdictCounts.all += 1;
-      verdictCounts[d.verdict] = (verdictCounts[d.verdict] || 0) + 1;
+    if (matchesDealFilters(d, state, savedIds, 'verdict')) {
+      verdicts.all += 1;
+      verdicts[d.verdict] = (verdicts[d.verdict] || 0) + 1;
     }
-    if (matchesDealFilters(d, state, 'category')) {
-      categoryCounts.all += 1;
-      categoryCounts[d.category] = (categoryCounts[d.category] || 0) + 1;
+    if (matchesDealFilters(d, state, savedIds, 'category')) {
+      catCounts.all += 1;
+      catCounts[d.category] = (catCounts[d.category] || 0) + 1;
     }
-    if (matchesDealFilters(d, state, 'store')) {
-      storeCounts.all += 1;
-      for (const r of MAJOR_RETAILERS) {
-        if (d.allStores.includes(r)) storeCounts[r] += 1;
-      }
-      if (d.allStores.some((s) => !MAJOR_RETAILERS.includes(s))) storeCounts.other += 1;
+    if (matchesDealFilters(d, state, savedIds, 'store')) {
+      stores.all += 1;
+      for (const r of MAJOR_RETAILERS) if (d.allStores.includes(r)) stores[r] += 1;
+      if (d.allStores.some((s) => !MAJOR_RETAILERS.includes(s))) stores.other += 1;
     }
-    if (matchesDealFilters(d, state, 'compare') && d.storeCount >= 2) {
-      comparedCount += 1;
-    }
+    if (matchesDealFilters(d, state, savedIds, 'compare') && d.storeCount >= 2) compared += 1;
+    if (matchesDealFilters(d, state, savedIds, 'promo') && d.promoCode) promo += 1;
   }
-
-  return { verdicts: verdictCounts, categories: categoryCounts, stores: storeCounts, compared: comparedCount };
+  return { verdicts, categories: catCounts, stores, compared, promo };
 }
 
-export function filterAndSortDeals(allDeals, state) {
-  const filtered = allDeals.filter((d) => matchesDealFilters(d, state));
-  const list = [...filtered];
+export function filterAndSortDeals(allDeals, state, savedIds) {
+  const list = allDeals.filter((d) => matchesDealFilters(d, state, savedIds));
 
   if (state.sort === 'warnings') {
-    // Put crimson Inflated MSRP traps first (lowest floor score), followed by Routine Sales (promo codes prioritized).
-    list.sort((a, b) => {
-      const aTrap = a.verdict === 'inflated-msrp' ? 0 : a.verdict === 'routine-sale' ? 1 : 2;
-      const bTrap = b.verdict === 'inflated-msrp' ? 0 : b.verdict === 'routine-sale' ? 1 : 2;
-      if (aTrap !== bTrap) return aTrap - bTrap;
-      if (aTrap === 1 && Boolean(b.promoCode) !== Boolean(a.promoCode)) return b.promoCode ? 1 : -1;
+    return list.sort((a, b) => {
+      const ra = a.verdict === 'inflated-msrp' ? 0 : a.verdict === 'routine-sale' ? 1 : 2;
+      const rb = b.verdict === 'inflated-msrp' ? 0 : b.verdict === 'routine-sale' ? 1 : 2;
+      if (ra !== rb) return ra - rb;
+      if (ra === 1 && Boolean(b.promoCode) !== Boolean(a.promoCode)) return b.promoCode ? 1 : -1;
       return a.floorScore - b.floorScore;
     });
-    return list;
   }
 
   list.sort((a, b) => {
-    if (state.sort === 'discount') {
-      return b.listPct - a.listPct || b.floorScore - a.floorScore;
-    }
-    if (state.sort === 'savings') {
-      return b.savingsVsList - a.savingsVsList || b.floorScore - a.floorScore;
-    }
-    if (state.sort === 'price-asc') {
-      return a.price - b.price || b.floorScore - a.floorScore;
-    }
-    return b.floorScore - a.floorScore
-      || b.storeCount - a.storeCount
-      || b.savingsVsList - a.savingsVsList;
+    if (state.sort === 'discount') return b.listPct - a.listPct || b.floorScore - a.floorScore;
+    if (state.sort === 'savings') return b.savingsVsList - a.savingsVsList || b.floorScore - a.floorScore;
+    if (state.sort === 'price-asc') return a.price - b.price || b.floorScore - a.floorScore;
+    return b.floorScore - a.floorScore || b.storeCount - a.storeCount || b.savingsVsList - a.savingsVsList;
   });
 
-  // On the unfiltered default board, showcase the highest-scoring deal from each distinct
-  // category first (strictly preserving descending monotonic Floor Score order).
-  if (state.sort === 'score' && state.category === 'all' && !state.query.trim() && state.verdicts.size === 0 && list.length > 6) {
+  if (state.sort === 'score' && state.category === 'all' && !state.query.trim() && state.verdicts.size === 0 && !state.savedOnly && list.length > 6) {
     const lead = [];
     const rest = [];
     const seen = new Set();
@@ -129,3 +124,7 @@ export function filterAndSortDeals(allDeals, state) {
   }
   return list;
 }
+
+export const MAJOR_RETAILERS = ['Amazon', 'Best Buy', 'Walmart', 'Target'];
+export const DISCOUNT_STEPS = [0, 20, 30, 40, 50];
+export const VERDICT_ORDER = ['all-time-low', 'strong-buy', 'routine-sale', 'inflated-msrp'];

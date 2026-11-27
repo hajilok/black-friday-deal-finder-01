@@ -2,25 +2,27 @@
   {
     "file": "1-deals-desk.jpg",
     "path": "#/",
-    "viewport": { "width": 1200, "height": 750 },
+    "viewport": { "width": 1160, "height": 725 },
     "actions": []
   },
   {
-    "file": "2-filtered-audit.jpg",
+    "file": "2-search-filter-audit.jpg",
     "path": "#/",
-    "viewport": { "width": 1200, "height": 750 },
+    "viewport": { "width": 1120, "height": 700 },
     "actions": [
-      { "type": "click", "selector": "[data-action=\"verdict\"][data-value=\"all-time-low\"]" },
-      { "type": "click", "selector": "[data-action=\"store\"][data-value=\"Target\"]" },
-      { "type": "click", "selector": "[data-action=\"compare-only\"]" },
-      { "type": "click", "selector": "[data-audit-id=\"meta-quest-3s-128\"]" },
+      { "type": "fill", "selector": "#search-input", "value": "Wireless" },
+      { "type": "click", "selector": "[data-action=\"category\"][data-value=\"Audio\"]" },
+      { "type": "click", "selector": "[data-action=\"store\"][data-value=\"Amazon\"]" },
+      { "type": "click", "selector": "[data-action=\"discount\"][data-value=\"30\"]" },
+      { "type": "click", "selector": "[data-save-id=\"bose-qc-headphones\"]" },
+      { "type": "click", "selector": "[data-audit-id=\"bose-qc-headphones\"]" },
       { "type": "scroll", "y": 0 }
     ]
   },
   {
     "file": "3-honest-warnings.jpg",
     "path": "#/",
-    "viewport": { "width": 1200, "height": 750 },
+    "viewport": { "width": 1120, "height": 700 },
     "actions": [
       { "type": "click", "selector": "[data-action=\"verdict\"][data-value=\"inflated-msrp\"]" },
       { "type": "click", "selector": "[data-action=\"verdict\"][data-value=\"routine-sale\"]" },
@@ -30,7 +32,7 @@
   {
     "file": "4-mobile-phone.jpg",
     "path": "#/",
-    "viewport": { "width": 390, "height": 844 },
+    "viewport": { "width": 390, "height": 680 },
     "actions": []
   }
 ]
