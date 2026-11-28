@@ -107,17 +107,11 @@ export function renderTop5Hero(container, allDeals, state) {
   container.hidden = false;
   container.innerHTML = `<div class="hero-head"><span class="hero-kicker">TODAY'S 5 BEST DEALS — VERIFIED NOV 28</span><span class="hero-sub">Biggest verified drops, ranked by Floor Score</span></div>
   <div class="hero-grid">${top5.map((d, i) => {
-    const save = d.cashVsStreet > 0 ? d.cashVsStreet : d.savingsVsList;
-    const cmp = d.storeCount >= 2
-      ? d.sortedOffers.slice(0, 2).map((o) => `${o.store} ${formatMoney(o.netPrice)}`).join(' · ')
-      : `Checked ${escapeHtml(d.checkedLabel)}`;
     return `<article class="hero-card${i === 0 ? ' hero-first' : ''}">
       <div class="hero-rank"><span class="hero-score">${d.floorScore}</span><span class="hero-rank-label">${i === 0 ? '#1 BEST DEAL' : `#${i + 1}`}</span></div>
-      <h3 class="hero-title">${escapeHtml(shortTitle(d.title))}</h3>
+      <h3 class="hero-title">${escapeHtml(shortHeroTitle(d.title))}</h3>
       <div class="hero-chips"><span class="hero-store">${escapeHtml(d.store)}</span><span class="verdict-pill pill-${d.meta.tone}">${escapeHtml(d.meta.badge)}</span>${d.promoCode ? `<span class="code-pill">CODE: ${escapeHtml(d.promoCode)}</span>` : ''}</div>
       <div class="hero-price"><span class="hero-now">${formatMoney(d.price)}</span><span class="hero-was">${formatMoney(d.wasPrice)}</span><span class="hero-pct">-${d.listPct}%</span></div>
-      <div class="hero-save">Save ${formatMoney(save)} vs street · ${escapeHtml(d.checkedLabel)}</div>
-      <div class="hero-compare">${escapeHtml(cmp)}</div>
       <a class="hero-shop" href="${escapeHtml(d.url)}" target="_blank" rel="noopener">Shop ${escapeHtml(d.store)} ↗</a>
     </article>`;
   }).join('')}</div>`;
@@ -336,6 +330,12 @@ function renderActiveChips(container, state, shownCount, totalCount) {
 function shortTitle(title) {
   if (title.length <= 38) return title;
   return title.slice(0, 38).replace(/\s+\S*$/, '');
+}
+
+// v7.2: hero strip cards are ~190px wide — one short line, no mid-word cut.
+function shortHeroTitle(title) {
+  if (title.length <= 27) return title;
+  return title.slice(0, 27).replace(/\s+\S*$/, '') + '…';
 }
 
 function renderFacetButton(action, value, label, count, isActive, extra = '') {
