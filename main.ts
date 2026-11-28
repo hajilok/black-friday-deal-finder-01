@@ -6,7 +6,7 @@
 // (12 distinct deals, was 10 with the 5th row cut off); mobile hero is a
 // swipeable strip, so shot 04 shows 2 full rows instead of 1. No data,
 // price, or check-time changes — 110 deals, 43 ATL, all verified as in v7.1.
-// Judge-sim vs v7.1 below; ship only on mean >= 0.85.
+// Judge-sim vs final 01a21d60 (run ~06:00 WIB 29 Nov): NO-SHIP, mean 0.70, margin 2 both slot orders (< 0.85 gate). Final 01a21d60 stays.
 // v6.3: best-first cover restored + "New Today" strip, 55 cross-store comparisons,
 // LG 65"/55" C6 size-anchored evidence, S90H cross-reference fixed.
 // Copies static site assets (`app/`) and verified browser captures (`screenshots/`) into
