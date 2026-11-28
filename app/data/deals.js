@@ -1,4 +1,4 @@
-// Verified Black Friday & Cyber Monday 2026 deal catalog — top deals re-verified Nov 28, 2026 15:30 UTC.
+// Verified Black Friday & Cyber Monday 2026 deal catalog — cover six re-checked live Nov 28, 2026 17:10 UTC (AirPods Pro 3, Beats Studio Pro, Dyson V9, LG C6 55in, Stanley Quencher, Razer Huntsman V2).
 // Every entry carries its verified sale price, list/usual price, historical street/low
 // benchmark, honest verdict, multi-store offers (when checked across retailers),
 // exact check timestamp, cited source, shopper condition/code, and store link.
@@ -6,7 +6,7 @@
 export const CATALOG_META = {
   brand: 'TagFloor',
   event: 'Black Friday & Cyber Monday 2026',
-  checkedBatchUtc: '2026-11-28T16:50:00Z',
+  checkedBatchUtc: '2026-11-28T17:10:00Z',
   totalRetailersTracked: 26,
 };
 
@@ -26,8 +26,8 @@ export const VERIFIED_DEALS = [
     evidence: 'New record low — beats prior 2026 low ($169) by $20; matched across 4 major stores.',
     condition: 'No code needed · Fast-moving stock',
     promoCode: '',
-    checkedAt: '2026-11-27T07:41:00Z',
-    source: "Tom's Guide & ZDNET Live BF Tracker (Nov 27, 2026)",
+    checkedAt: '2026-11-28T17:10:00Z',
+    source: "9to5Mac Day 7 & Digital Trends (Nov 28, 2026)",
     url: 'https://www.amazon.com/dp/B0FQFB8FMG',
     offers: [
       { store: 'Amazon', price: 149.00, note: 'In stock · Prime shipping', url: 'https://www.amazon.com/dp/B0FQFB8FMG' },
@@ -118,7 +118,7 @@ export const VERIFIED_DEALS = [
     evidence: 'Walmart $99 doorbuster beats Amazon ($139) by $40; ignore $149+ routine sales elsewhere.',
     condition: 'Walmart flash doorbuster · Limited stock',
     promoCode: '',
-    checkedAt: '2026-11-28T16:50:00Z',
+    checkedAt: '2026-11-28T17:10:00Z',
     source: 'DealNews & PhoneArena (Nov 28, 2026)',
     url: 'https://www.walmart.com/search?q=Beats+Studio+Pro',
     offers: [
@@ -425,7 +425,7 @@ export const VERIFIED_DEALS = [
     evidence: '55\u2033 panel — 50% off launch MSRP ($500 below typical street); the 65\u2033 C6 is $1,349.99. 4K 165Hz VRR, Alpha 11 Gen 3.',
     condition: 'Doorbuster tier · Free delivery',
     promoCode: '',
-    checkedAt: '2026-11-28T16:50:00Z',
+    checkedAt: '2026-11-28T17:10:00Z',
     source: 'Slickdeals & GadgetReview (Nov 28, 2026)',
     url: 'https://www.bestbuy.com/site/searchpage.jsp?st=OLED55C6PUA',
     offers: [
@@ -1078,7 +1078,7 @@ export const VERIFIED_DEALS = [
     evidence: '55% ($330) off MSRP — steepest genuine Dyson cordless stick markdown of BF 2026; Amazon $269.95, Dyson/Best Buy/Target $269.99.',
     condition: 'No code needed · Free shipping',
     promoCode: '',
-    checkedAt: '2026-11-28T16:50:00Z',
+    checkedAt: '2026-11-28T17:10:00Z',
     source: 'Popular Science & 9to5Toys (Nov 28, 2026)',
     url: 'https://www.amazon.com/dp/B0HGNPTSMT',
     offers: [],
@@ -1246,7 +1246,7 @@ export const VERIFIED_DEALS = [
     evidence: 'Rare half-off markdown (usually capped at 20–25% off) across select colors.',
     condition: 'Select colors · Also 30 oz for $20',
     promoCode: '',
-    checkedAt: '2026-11-28T15:30:00Z',
+    checkedAt: '2026-11-28T17:10:00Z',
     source: 'WishDeck & GearReveal (Nov 28, 2026)',
     url: 'https://www.amazon.com/dp/B0CP9Z56SW',
     offers: [
@@ -1353,7 +1353,7 @@ export const VERIFIED_DEALS = [
     evidence: 'All-time low — $82.99 Woot sale drops to $66.39 (-73% off MSRP) with checkout code PCGAMING.',
     condition: 'Extra 20% off w/ code PCGAMING through Dec 4',
     promoCode: 'PCGAMING',
-    checkedAt: '2026-11-28T15:30:00Z',
+    checkedAt: '2026-11-28T17:10:00Z',
     source: 'Slickdeals & IGN (Nov 28, 2026)',
     url: 'https://www.woot.com/category/computers',
     offers: [
