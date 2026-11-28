@@ -1,5 +1,6 @@
 // TagFloor entry hand-in script for black-friday-deal-finder-01 (Node 22 stdlib only).
-// v6: 110 verified deals (40 new Nov 28 adds + LG 65" C6 repriced to $1,349.99).
+// v6.3: best-first cover restored + "New Today" strip, 55 cross-store comparisons,
+// LG 65"/55" C6 size-anchored evidence, S90H cross-reference fixed.
 // Copies static site assets (`app/`) and verified browser captures (`screenshots/`) into
 // the output directory (`MAKEFUN_OUTPUT_DIR` or `/output`) and emits canonical `dossier.json`.
 

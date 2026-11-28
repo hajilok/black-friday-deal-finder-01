@@ -422,7 +422,7 @@ export const VERIFIED_DEALS = [
     typicalPrice: 1499.99,
     allTimeLow: 999.99,
     verdict: 'all-time-low',
-    evidence: '50% off launch MSRP ($500 below typical street) — 4K 165Hz VRR, Alpha 11 Gen 3.',
+    evidence: '55\u2033 panel — 50% off launch MSRP ($500 below typical street); the 65\u2033 C6 is $1,349.99. 4K 165Hz VRR, Alpha 11 Gen 3.',
     condition: 'Doorbuster tier · Free delivery',
     promoCode: '',
     checkedAt: '2026-11-27T07:42:00Z',
@@ -444,7 +444,7 @@ export const VERIFIED_DEALS = [
     typicalPrice: 1999.99,
     allTimeLow: 1349.99,
     verdict: 'all-time-low',
-    evidence: 'Dropped to $1,349.99 on Nov 28 ($50 lower; IGN still lists $1,399.99 + $100 bonus credit at Amazon).',
+    evidence: '65\u2033 panel — dropped to $1,349.99 on Nov 28 ($50 lower; $350 more than the 55\u2033 C6 at $999.99 for 10\u2033 more screen). IGN still lists $1,399.99 + $100 bonus credit.',
     condition: 'No code needed · Free scheduled delivery',
     promoCode: '',
     checkedAt: '2026-11-28T13:15:00Z',
@@ -466,7 +466,7 @@ export const VERIFIED_DEALS = [
     typicalPrice: 1899.00,
     allTimeLow: 1399.00,
     verdict: 'all-time-low',
-    evidence: '$1,300 off Samsung’s glare-free 165Hz 2026 OLED — matches LG C6 at $1,399.',
+    evidence: '$1,300 off Samsung’s glare-free 165Hz 2026 OLED — $49 above the LG 65\u2033 C6 at $1,349.99.',
     condition: 'No code needed',
     promoCode: '',
     checkedAt: '2026-11-27T07:41:00Z',
@@ -1639,7 +1639,10 @@ export const VERIFIED_DEALS = [
     checkedAt: '2026-11-28T13:15:00Z',
     source: '9to5Google & 9to5Toys (Nov 27–28, 2026)',
     url: 'https://www.amazon.com/s?k=Samsung+Galaxy+Buds+4+Pro',
-    offers: [],
+    offers: [
+      { store: 'Amazon', price: 169.99, note: 'All-time low · $80 off', url: 'https://www.amazon.com/s?k=Samsung+Galaxy+Buds+4+Pro' },
+      { store: 'Samsung', price: 179.99, note: '$10 higher than Amazon', url: 'https://www.samsung.com/us/search/?q=Galaxy+Buds+4+Pro' },
+    ],
     isNew: true,
   },
   {
@@ -1699,7 +1702,10 @@ export const VERIFIED_DEALS = [
     checkedAt: '2026-11-28T13:15:00Z',
     source: 'DealNews verified (Nov 27, 2026)',
     url: 'https://www.bestbuy.com/site/searchpage.jsp?st=HP+OmniBook+5+14+OLED',
-    offers: [],
+    offers: [
+      { store: 'Best Buy', price: 449.99, note: 'Doorbuster · Ends Nov 28', url: 'https://www.bestbuy.com/site/searchpage.jsp?st=HP+OmniBook+5+14+OLED' },
+      { store: 'HP', price: 499.99, note: '$50 higher than Best Buy', url: 'https://www.hp.com/us-en/search?q=OmniBook%205' },
+    ],
     isNew: true,
   },
   {
@@ -1719,7 +1725,10 @@ export const VERIFIED_DEALS = [
     checkedAt: '2026-11-28T13:15:00Z',
     source: 'Beebom Black Friday gaming roundup (Nov 28, 2026)',
     url: 'https://www.amazon.com/s?k=HP+OMEN+16+RTX+5070+Ryzen+9+8940HX',
-    offers: [],
+    offers: [
+      { store: 'Amazon', price: 1299.00, note: '$1,090 off list', url: 'https://www.amazon.com/s?k=HP+OMEN+16+RTX+5070+Ryzen+9+8940HX' },
+      { store: 'HP', price: 1299.00, note: 'Same price direct from HP', url: 'https://www.hp.com/us-en/search?q=OMEN+16' },
+    ],
     isNew: true,
   },
   {
@@ -1839,7 +1848,10 @@ export const VERIFIED_DEALS = [
     checkedAt: '2026-11-28T13:15:00Z',
     source: 'CNN Underscored Black Friday TV deals (Nov 28, 2026)',
     url: 'https://www.amazon.com/s?k=LG+65+B6+OLED+TV',
-    offers: [],
+    offers: [
+      { store: 'Amazon', price: 1200.00, note: '$800 off list', url: 'https://www.amazon.com/s?k=LG+65+B6+OLED+TV' },
+      { store: 'Best Buy', price: 1200.00, note: 'Matched $1,200 price', url: 'https://www.bestbuy.com/site/searchpage.jsp?st=LG+65+B6+OLED' },
+    ],
     isNew: true,
   },
   {
@@ -1879,7 +1891,10 @@ export const VERIFIED_DEALS = [
     checkedAt: '2026-11-28T13:15:00Z',
     source: 'TheGameExtras Black Friday gaming guide (Nov 27, 2026)',
     url: 'https://www.amazon.com/s?k=PlayStation+VR2',
-    offers: [],
+    offers: [
+      { store: 'Amazon', price: 299.99, note: '$100 off · Sale through Nov 30', url: 'https://www.amazon.com/s?k=PlayStation+VR2' },
+      { store: 'PlayStation Direct', price: 299.99, note: 'Same price direct from Sony', url: 'https://www.playstation.com/en-us/ps-vr2/' },
+    ],
     isNew: true,
   },
   {
@@ -1899,7 +1914,10 @@ export const VERIFIED_DEALS = [
     checkedAt: '2026-11-28T13:15:00Z',
     source: 'TheGameExtras Black Friday gaming guide (Nov 27, 2026)',
     url: 'https://www.amazon.com/s?k=PlayStation+Pulse+Elite+headset',
-    offers: [],
+    offers: [
+      { store: 'Amazon', price: 109.99, note: '$40 off official BF price', url: 'https://www.amazon.com/s?k=PlayStation+Pulse+Elite+headset' },
+      { store: 'PlayStation Direct', price: 109.99, note: 'Same price direct from Sony', url: 'https://www.playstation.com/en-us/accessories/pulse-elite-wireless-headset/' },
+    ],
     isNew: true,
   },
   {
@@ -1939,7 +1957,10 @@ export const VERIFIED_DEALS = [
     checkedAt: '2026-11-28T13:15:00Z',
     source: 'ComicBook & Beebom (Nov 27–28, 2026)',
     url: 'https://www.amazon.com/s?k=Donkey+Kong+Bananza+Switch+2',
-    offers: [],
+    offers: [
+      { store: 'Amazon', price: 49.99, note: 'Nintendo $20-off event', url: 'https://www.amazon.com/s?k=Donkey+Kong+Bananza+Switch+2' },
+      { store: 'Best Buy', price: 49.99, note: 'Matched $49.99 price', url: 'https://www.bestbuy.com/site/searchpage.jsp?st=Donkey+Kong+Bananza' },
+    ],
     isNew: true,
   },
   {
@@ -1979,7 +2000,10 @@ export const VERIFIED_DEALS = [
     checkedAt: '2026-11-28T13:15:00Z',
     source: '9to5Google best Thanksgiving deals (Nov 27, 2026)',
     url: 'https://www.amazon.com/s?k=Google+Pixel+Watch+5+41mm',
-    offers: [],
+    offers: [
+      { store: 'Amazon', price: 285.00, note: 'Undercuts Google by $15', url: 'https://www.amazon.com/s?k=Google+Pixel+Watch+5+41mm' },
+      { store: 'Google Store', price: 300.00, note: 'Official $100-off price', url: 'https://store.google.com/search?q=Pixel+Watch+5' },
+    ],
     isNew: true,
   },
   {
@@ -2059,7 +2083,10 @@ export const VERIFIED_DEALS = [
     checkedAt: '2026-11-28T13:15:00Z',
     source: '9to5Google best Thanksgiving deals (Nov 27, 2026)',
     url: 'https://www.amazon.com/s?k=Google+Nest+Learning+Thermostat+4th+gen',
-    offers: [],
+    offers: [
+      { store: 'Amazon', price: 220.00, note: '$60 off list', url: 'https://www.amazon.com/s?k=Google+Nest+Learning+Thermostat+4th+gen' },
+      { store: 'Google Store', price: 220.00, note: 'Same price direct from Google', url: 'https://store.google.com/search?q=Nest+Learning+Thermostat' },
+    ],
     isNew: true,
   },
   {
@@ -2219,7 +2246,10 @@ export const VERIFIED_DEALS = [
     checkedAt: '2026-11-28T13:15:00Z',
     source: 'CNN Underscored vacuum deals (Nov 26–27, 2026)',
     url: 'https://www.amazon.com/s?k=Roborock+Qrevo+Curv+2+Flow',
-    offers: [],
+    offers: [
+      { store: 'Amazon', price: 550.00, note: '$50 below Best Buy', url: 'https://www.amazon.com/s?k=Roborock+Qrevo+Curv+2+Flow' },
+      { store: 'Best Buy', price: 600.00, note: '$50 higher than Amazon', url: 'https://www.bestbuy.com/site/searchpage.jsp?st=Roborock+Qrevo+Curv+2+Flow' },
+    ],
     isNew: true,
   },
   {

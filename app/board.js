@@ -16,6 +16,7 @@ export function renderAllPanels(ctx, facets, visible, icons) {
   renderMobileControls(ctx.state, facets, ctx.categories);
   renderActiveChips(byId('active-chips'), ctx.state, visible.length, ctx.deals.length);
   renderTrapWatchBar(byId('trap-watch'), ctx.deals, ctx.state);
+  renderNewTodayStrip(byId('new-today'), ctx.deals, ctx.state);
   byId('results-count').textContent = `Showing ${visible.length} of ${ctx.deals.length}`;
   byId('search-input').value = ctx.state.query;
   byId('sort-select').value = ctx.state.sort;
@@ -83,6 +84,19 @@ export function renderFilterRail(container, state, facets, categories) {
     renderFacetSection('Retailer', `<div class="rail-list">${storeHtml}</div>`),
     `<div class="rail-section toggles-stack">${togglesHtml}</div>`,
   ].join('');
+}
+
+export function renderNewTodayStrip(container, allDeals, state) {
+  const show = state.verdicts.size === 0 && !state.query.trim() && state.category === 'all' && state.store === 'all' && !state.savedOnly && !state.compareOnly && !state.promoOnly;
+  if (!show) { container.hidden = true; return; }
+  const fresh = allDeals.filter((d) => d.isNew).sort((a, b) => b.floorScore - a.floorScore || b.savingsVsList - a.savingsVsList).slice(0, 6);
+  const total = allDeals.filter((d) => d.isNew).length;
+  if (!fresh.length) { container.hidden = true; return; }
+  container.hidden = false;
+  container.innerHTML = `<div class="nt-head"><span class="nt-kicker">NEW TODAY · NOV 28</span><span class="nt-sub">${total} verified deals added — top picks, tap to inspect:</span></div>
+    <div class="nt-row">${fresh.map((d) => (
+      `<a class="nt-chip" href="#deal/${escapeHtml(d.id)}" title="${escapeHtml(d.title)}"><span class="nt-new">NEW</span><span class="nt-title">${escapeHtml(d.title)}</span><strong class="nt-price">${formatMoney(d.price)}</strong><span class="nt-pct">-${d.listPct}%</span></a>`
+    )).join('')}</div>`;
 }
 
 export function renderTrapWatchBar(container, allDeals, state) {
@@ -353,6 +367,18 @@ function renderPriceSubline(deal, active) {
 }
 
 const BOARD_EXTRA_CSS = `
+.new-today{background:#faf5ff;border:1px solid #e9d5ff;border-left:4px solid #7c3aed;border-radius:8px;padding:5px 10px 6px;margin-bottom:6px}
+.new-today[hidden]{display:none}
+.nt-head{display:flex;align-items:baseline;gap:7px;margin-bottom:4px}
+.nt-kicker{background:#7c3aed;color:#fff;font-size:9.5px;font-weight:900;padding:2px 6px;border-radius:4px;white-space:nowrap;letter-spacing:.03em}
+.nt-sub{font-size:11px;color:#581c87;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nt-row{display:flex;flex-wrap:wrap;gap:5px}
+.nt-chip{display:inline-flex;align-items:center;gap:5px;border:1px solid #ddd6fe;background:#fff;border-radius:999px;padding:2px 8px 2px 3px;font-size:11px;color:#1e1b4b;text-decoration:none;max-width:100%}
+.nt-chip:hover{border-color:#7c3aed}
+.nt-new{background:#7c3aed;color:#fff;font-size:8.5px;font-weight:900;padding:1.5px 5px;border-radius:999px;letter-spacing:.03em}
+.nt-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:210px;font-weight:700}
+.nt-price{font-weight:900;font-variant-numeric:tabular-nums}
+.nt-pct{color:#c2410c;font-weight:900;font-variant-numeric:tabular-nums}
 .dot{width:6.5px;height:6.5px;border-radius:50%;display:inline-block;flex-shrink:0}
 .dot-atl{background:#059669}.dot-strong{background:#0d9488}.dot-routine{background:#d97706}.dot-inflated,.dot-trap{background:#dc2626}.dot-cmp{background:#ea580c}.dot-code{background:#eab308}.dot-new{background:#7c3aed}
 .rail-reset{border:0;background:none;color:#ea580c;font-size:10.5px;font-weight:800;cursor:pointer;padding:0}
@@ -403,6 +429,7 @@ const BOARD_EXTRA_CSS = `
 .empty-panel{background:#fff;border:1.5px dashed #cbd5e1;border-radius:10px;padding:24px;text-align:center}
 @media(max-width:860px){
   .trap-watch{display:none}
+  .new-today{display:none}
   .mobile-verdicts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
   .mchip{border:1px solid #e2e0d8;background:#fff;color:#1f2937;border-radius:999px;padding:3px 2px;font-size:10px;font-weight:800;text-align:center;white-space:nowrap}
   .mchip.is-active{background:#121419;border-color:#121419;color:#fff}
