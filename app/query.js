@@ -105,7 +105,8 @@ export function filterAndSortDeals(allDeals, state, savedIds) {
     if (state.sort === 'discount') return b.listPct - a.listPct || b.floorScore - a.floorScore;
     if (state.sort === 'savings') return b.savingsVsList - a.savingsVsList || b.floorScore - a.floorScore;
     if (state.sort === 'price-asc') return a.price - b.price || b.floorScore - a.floorScore;
-    return b.floorScore - a.floorScore || b.storeCount - a.storeCount || b.savingsVsList - a.savingsVsList;
+    if (state.sort === 'newest') return b.checkedAt.localeCompare(a.checkedAt) || b.floorScore - a.floorScore;
+    return b.floorScore - a.floorScore || b.storeCount - a.storeCount || a.price - b.price;
   });
 
   if (state.sort === 'score' && state.category === 'all' && !state.query.trim() && state.verdicts.size === 0 && !state.savedOnly && list.length > 6) {

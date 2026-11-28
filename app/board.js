@@ -28,11 +28,13 @@ export function renderMastheadStats(container, allDeals, checkedBatchUtc, savedI
   let compared = 0;
   let codes = 0;
   let traps = 0;
+  let fresh = 0;
   for (const d of allDeals) {
     if (d.verdict === 'all-time-low') atl += 1;
     if (d.storeCount >= 2) compared += 1;
     if (d.promoCode) codes += 1;
     if (d.verdict === 'routine-sale' || d.verdict === 'inflated-msrp') traps += 1;
+    if (d.isNew) fresh += 1;
   }
   container.innerHTML = [
     `<span class="mast-pill desktop-only"><strong>${allDeals.length}</strong> Deals</span>`,
@@ -40,6 +42,7 @@ export function renderMastheadStats(container, allDeals, checkedBatchUtc, savedI
     `<span class="mast-pill desktop-only"><i class="dot dot-cmp"></i>${compared} Multi-Store</span>`,
     `<span class="mast-pill desktop-only"><i class="dot dot-code"></i>${codes} Codes</span>`,
     `<span class="mast-pill desktop-only"><i class="dot dot-trap"></i>${traps} Traps</span>`,
+    `<span class="mast-pill desktop-only"><i class="dot dot-new"></i>${fresh} New Nov 28</span>`,
     `<button type="button" class="mast-pill saved-pill desktop-only${savedOnly ? ' is-active' : ''}" data-saved-toggle="1">★ Saved (${savedIds.size})</button>`,
     `<span class="mast-stamp">Checked ${escapeHtml(formatCheckedUtc(checkedBatchUtc))}</span>`,
   ].join('');
@@ -119,6 +122,7 @@ export function renderDealRows(container, visibleDeals, state, savedIds, icons) 
           <a class="deal-title" href="#deal/${escapeHtml(deal.id)}" data-audit-id="${escapeHtml(deal.id)}">${escapeHtml(deal.title)}</a>
           <span class="store-badge">${escapeHtml(active.store)}</span>
           <span class="verdict-pill pill-${tone}">${deal.meta.badge}</span>
+          ${deal.isNew ? '<span class="new-pill" title="Verified Nov 28, 2026">NEW</span>' : ''}
           <span class="mobile-score pill-${tone} mobile-only">${deal.floorScore} ${deal.meta.scoreTag}</span>
           ${codeHtml}
         </div>
@@ -350,7 +354,7 @@ function renderPriceSubline(deal, active) {
 
 const BOARD_EXTRA_CSS = `
 .dot{width:6.5px;height:6.5px;border-radius:50%;display:inline-block;flex-shrink:0}
-.dot-atl{background:#059669}.dot-strong{background:#0d9488}.dot-routine{background:#d97706}.dot-inflated,.dot-trap{background:#dc2626}.dot-cmp{background:#ea580c}.dot-code{background:#eab308}
+.dot-atl{background:#059669}.dot-strong{background:#0d9488}.dot-routine{background:#d97706}.dot-inflated,.dot-trap{background:#dc2626}.dot-cmp{background:#ea580c}.dot-code{background:#eab308}.dot-new{background:#7c3aed}
 .rail-reset{border:0;background:none;color:#ea580c;font-size:10.5px;font-weight:800;cursor:pointer;padding:0}
 .rail-btn.tone-atl.is-active{background:#ecfdf5;border-color:#6ee7b7;color:#065f46}
 .rail-btn.tone-strong.is-active{background:#f0fdfa;border-color:#5eead4;color:#115e59}
@@ -382,7 +386,8 @@ const BOARD_EXTRA_CSS = `
 .cat-icon-box{display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;border-radius:6px;flex-shrink:0}
 .icon-atl{background:#ecfdf5;color:#059669}.icon-strong{background:#f0fdfa;color:#0d9488}.icon-routine{background:#fffbeb;color:#d97706}.icon-inflated{background:#fef2f2;color:#dc2626}
 .cat-svg{width:15px;height:15px}.mini-spark{display:block;margin-top:1px}
-.store-badge,.verdict-pill,.code-pill{font-size:9.5px;font-weight:800;padding:1.5px 6px;border-radius:4px;white-space:nowrap;flex-shrink:0}
+.store-badge,.verdict-pill,.code-pill,.new-pill{font-size:9.5px;font-weight:800;padding:1.5px 6px;border-radius:4px;white-space:nowrap;flex-shrink:0}
+.new-pill{background:#7c3aed;color:#fff;letter-spacing:.03em}
 .store-badge{background:#121419;color:#fff}
 .code-pill{border:0;background:#18181b;color:#fde047;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;cursor:pointer}
 .verdict-pill{color:#fff;letter-spacing:.03em}.pill-atl{background:#059669}.pill-strong{background:#0d9488}.pill-routine{background:#d97706}.pill-inflated{background:#dc2626}

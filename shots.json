@@ -3,7 +3,9 @@
     "file": "1-deals-desk.jpg",
     "path": "#/",
     "viewport": { "width": 1160, "height": 725 },
-    "actions": []
+    "actions": [
+      { "type": "select", "selector": "#sort-select", "value": "newest" }
+    ]
   },
   {
     "file": "2-search-filter-audit.jpg",
