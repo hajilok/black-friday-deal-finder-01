@@ -1,4 +1,4 @@
-// Verified Black Friday & Cyber Monday 2026 deal catalog — cover six re-checked live Nov 28, 2026 17:10 UTC (AirPods Pro 3, Beats Studio Pro, Dyson V9, LG C6 55in, Stanley Quencher, Razer Huntsman V2).
+// Verified Black Friday & Cyber Monday 2026 deal catalog — cover re-checked live Nov 28, 2026 21:00 UTC (AirPods Pro 3, Beats Studio Pro, Dyson V9, LG C6 55in — re-verified tonight vs DealNews/AppleInsider; Stanley Quencher, Razer Huntsman V2 — 17:10 UTC batch).
 // Every entry carries its verified sale price, list/usual price, historical street/low
 // benchmark, honest verdict, multi-store offers (when checked across retailers),
 // exact check timestamp, cited source, shopper condition/code, and store link.
@@ -6,7 +6,7 @@
 export const CATALOG_META = {
   brand: 'TagFloor',
   event: 'Black Friday & Cyber Monday 2026',
-  checkedBatchUtc: '2026-11-28T17:10:00Z',
+  checkedBatchUtc: '2026-11-28T21:00:00Z',
   totalRetailersTracked: 26,
 };
 
@@ -23,11 +23,11 @@ export const VERIFIED_DEALS = [
     typicalPrice: 199.00,
     allTimeLow: 149.00,
     verdict: 'all-time-low',
-    evidence: 'New record low — beats prior 2026 low ($169) by $20; matched across 4 major stores.',
+    evidence: 'New record low — beats prior 2026 low ($169) by $20; matched across 4 major stores. Extended to Cyber Monday, still $149 tonight.',
     condition: 'No code needed · Fast-moving stock',
     promoCode: '',
-    checkedAt: '2026-11-28T17:10:00Z',
-    source: "9to5Mac Day 7 & Digital Trends (Nov 28, 2026)",
+    checkedAt: '2026-11-28T21:00:00Z',
+    source: 'DealNews & AppleInsider (Nov 28, 2026)',
     url: 'https://www.amazon.com/dp/B0FQFB8FMG',
     offers: [
       { store: 'Amazon', price: 149.00, note: 'In stock · Prime shipping', url: 'https://www.amazon.com/dp/B0FQFB8FMG' },
@@ -115,11 +115,11 @@ export const VERIFIED_DEALS = [
     typicalPrice: 169.99,
     allTimeLow: 99.00,
     verdict: 'all-time-low',
-    evidence: 'Walmart $99 doorbuster beats Amazon ($139) by $40; ignore $149+ routine sales elsewhere.',
-    condition: 'Walmart flash doorbuster · Limited stock',
+    evidence: 'Walmart $99 doorbuster beats Amazon ($139) by $40; ignore $149+ routine sales elsewhere. Deal ends Nov 29 — still live tonight.',
+    condition: 'Walmart flash doorbuster · Limited stock · Ends Nov 29',
     promoCode: '',
-    checkedAt: '2026-11-28T17:10:00Z',
-    source: 'DealNews & PhoneArena (Nov 28, 2026)',
+    checkedAt: '2026-11-28T21:00:00Z',
+    source: 'DealNews & Slickdeals (Nov 28, 2026)',
     url: 'https://www.walmart.com/search?q=Beats+Studio+Pro',
     offers: [
       { store: 'Walmart', price: 99.00, note: 'Flash doorbuster — $40 cheaper', url: 'https://www.walmart.com/search?q=Beats+Studio+Pro' },
@@ -422,11 +422,11 @@ export const VERIFIED_DEALS = [
     typicalPrice: 1499.99,
     allTimeLow: 999.99,
     verdict: 'all-time-low',
-    evidence: '55\u2033 panel — 50% off launch MSRP ($500 below typical street); the 65\u2033 C6 is $1,349.99. 4K 165Hz VRR, Alpha 11 Gen 3.',
+    evidence: '55\u2033 panel — 50% off launch MSRP ($500 below typical street); the 65\u2033 C6 is $1,349.99. 4K 165Hz VRR, Alpha 11 Gen 3. Best Buy doorbusters end Nov 28, 11:59pm CT.',
     condition: 'Doorbuster tier · Free delivery',
     promoCode: '',
-    checkedAt: '2026-11-28T17:10:00Z',
-    source: 'Slickdeals & GadgetReview (Nov 28, 2026)',
+    checkedAt: '2026-11-28T21:00:00Z',
+    source: 'DealNews & ShopHighSpeed (Nov 28, 2026)',
     url: 'https://www.bestbuy.com/site/searchpage.jsp?st=OLED55C6PUA',
     offers: [
       { store: 'Best Buy', price: 999.99, note: 'SKU 6673121 · Doorbuster', url: 'https://www.bestbuy.com/site/searchpage.jsp?st=OLED55C6PUA' },
@@ -1078,7 +1078,7 @@ export const VERIFIED_DEALS = [
     evidence: '55% ($330) off MSRP — steepest genuine Dyson cordless stick markdown of BF 2026; Amazon $269.95, Dyson/Best Buy/Target $269.99.',
     condition: 'No code needed · Free shipping',
     promoCode: '',
-    checkedAt: '2026-11-28T17:10:00Z',
+    checkedAt: '2026-11-28T21:00:00Z',
     source: 'Popular Science & 9to5Toys (Nov 28, 2026)',
     url: 'https://www.amazon.com/dp/B0HGNPTSMT',
     offers: [],
