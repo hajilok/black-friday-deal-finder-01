@@ -1,4 +1,4 @@
-// Verified Black Friday & Cyber Monday 2026 deal catalog checked Nov 27, 2026 UTC.
+// Verified Black Friday & Cyber Monday 2026 deal catalog — top deals re-verified Nov 28, 2026 15:30 UTC.
 // Every entry carries its verified sale price, list/usual price, historical street/low
 // benchmark, honest verdict, multi-store offers (when checked across retailers),
 // exact check timestamp, cited source, shopper condition/code, and store link.
@@ -6,7 +6,7 @@
 export const CATALOG_META = {
   brand: 'TagFloor',
   event: 'Black Friday & Cyber Monday 2026',
-  checkedBatchUtc: '2026-11-28T13:15:00Z',
+  checkedBatchUtc: '2026-11-28T15:30:00Z',
   totalRetailersTracked: 26,
 };
 
@@ -118,8 +118,8 @@ export const VERIFIED_DEALS = [
     evidence: 'Walmart $99 doorbuster beats Amazon ($139) by $40; ignore $149+ routine sales elsewhere.',
     condition: 'Walmart flash doorbuster · Limited stock',
     promoCode: '',
-    checkedAt: '2026-11-27T07:41:00Z',
-    source: 'IGN & ZDNET Black Friday Live (Nov 27, 2026)',
+    checkedAt: '2026-11-28T15:30:00Z',
+    source: 'DealNews & PhoneArena (Nov 28, 2026)',
     url: 'https://www.walmart.com/search?q=Beats+Studio+Pro',
     offers: [
       { store: 'Walmart', price: 99.00, note: 'Flash doorbuster — $40 cheaper', url: 'https://www.walmart.com/search?q=Beats+Studio+Pro' },
@@ -425,8 +425,8 @@ export const VERIFIED_DEALS = [
     evidence: '55\u2033 panel — 50% off launch MSRP ($500 below typical street); the 65\u2033 C6 is $1,349.99. 4K 165Hz VRR, Alpha 11 Gen 3.',
     condition: 'Doorbuster tier · Free delivery',
     promoCode: '',
-    checkedAt: '2026-11-27T07:42:00Z',
-    source: 'ZDNET & GadgetReview (Nov 27, 2026)',
+    checkedAt: '2026-11-28T15:30:00Z',
+    source: 'Slickdeals & GadgetReview (Nov 28, 2026)',
     url: 'https://www.bestbuy.com/site/searchpage.jsp?st=OLED55C6PUA',
     offers: [
       { store: 'Best Buy', price: 999.99, note: 'SKU 6673121 · Doorbuster', url: 'https://www.bestbuy.com/site/searchpage.jsp?st=OLED55C6PUA' },
@@ -1070,16 +1070,16 @@ export const VERIFIED_DEALS = [
     model: 'DYSON-V9',
     category: 'Home & Vacuums',
     store: 'Amazon',
-    price: 269.99,
+    price: 269.95,
     wasPrice: 599.99,
     typicalPrice: 449.99,
     allTimeLow: 269.95,
     verdict: 'all-time-low',
-    evidence: '55% ($330) off MSRP — steepest genuine Dyson cordless stick markdown of BF 2026.',
+    evidence: '55% ($330) off MSRP — steepest genuine Dyson cordless stick markdown of BF 2026; Amazon $269.95, Dyson/Best Buy/Target $269.99.',
     condition: 'No code needed · Free shipping',
     promoCode: '',
-    checkedAt: '2026-11-27T07:41:00Z',
-    source: 'Business Insider & Popular Science (Nov 27, 2026)',
+    checkedAt: '2026-11-28T15:30:00Z',
+    source: 'Popular Science & 9to5Toys (Nov 28, 2026)',
     url: 'https://www.amazon.com/dp/B0HGNPTSMT',
     offers: [],
   },
@@ -1246,8 +1246,8 @@ export const VERIFIED_DEALS = [
     evidence: 'Rare half-off markdown (usually capped at 20–25% off) across select colors.',
     condition: 'Select colors · Also 30 oz for $20',
     promoCode: '',
-    checkedAt: '2026-11-27T07:41:00Z',
-    source: 'Mashable & Rolling Stone (Nov 27, 2026)',
+    checkedAt: '2026-11-28T15:30:00Z',
+    source: 'WishDeck & GearReveal (Nov 28, 2026)',
     url: 'https://www.amazon.com/dp/B0CP9Z56SW',
     offers: [
       { store: 'Amazon', price: 22.50, note: 'Rose Quartz 2.0 & select colors', url: 'https://www.amazon.com/dp/B0CP9Z56SW' },
@@ -1353,8 +1353,8 @@ export const VERIFIED_DEALS = [
     evidence: 'All-time low — $82.99 Woot sale drops to $66.39 (-73% off MSRP) with checkout code PCGAMING.',
     condition: 'Extra 20% off w/ code PCGAMING through Dec 4',
     promoCode: 'PCGAMING',
-    checkedAt: '2026-11-27T13:55:00Z',
-    source: '9to5Toys, Slickdeals & Woot (Nov 27, 2026)',
+    checkedAt: '2026-11-28T15:30:00Z',
+    source: 'Slickdeals & IGN (Nov 28, 2026)',
     url: 'https://www.woot.com/category/computers',
     offers: [
       { store: 'Woot', price: 66.39, note: 'After 20% off code PCGAMING ($82.99 base)', url: 'https://www.woot.com/category/computers' },
