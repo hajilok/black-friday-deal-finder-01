@@ -116,7 +116,7 @@ export function renderTop5Hero(container, allDeals, state) {
       <h3 class="hero-title">${escapeHtml(d.title)}</h3>
       <div class="hero-chips"><span class="hero-store">${escapeHtml(d.store)}</span><span class="verdict-pill pill-${d.meta.tone}">${escapeHtml(d.meta.badge)}</span>${d.promoCode ? `<span class="code-pill">CODE: ${escapeHtml(d.promoCode)}</span>` : ''}</div>
       <div class="hero-price"><span class="hero-now">${formatMoney(d.price)}</span><span class="hero-was">${formatMoney(d.wasPrice)}</span><span class="hero-pct">-${d.listPct}%</span></div>
-      <div class="hero-save">Save ${formatMoney(save)} vs ${formatMoney(d.typicalPrice)} street</div>
+      <div class="hero-save">Save ${formatMoney(save)} vs street · ${escapeHtml(d.checkedLabel)}</div>
       <div class="hero-compare">${escapeHtml(cmp)}</div>
       <a class="hero-shop" href="${escapeHtml(d.url)}" target="_blank" rel="noopener">Shop ${escapeHtml(d.store)} ↗</a>
     </article>`;
