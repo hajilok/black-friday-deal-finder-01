@@ -28,6 +28,26 @@ body { margin: 0; font: 13px/1.28 -apple-system, BlinkMacSystemFont, "Segoe UI",
 .rail-count { font-size: 10.5px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--sft); }
 
 .main-column { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.top5-hero { background: var(--dk); border-radius: 10px; padding: 9px 10px 10px; }
+.hero-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
+.hero-kicker { font-size: 12px; font-weight: 900; letter-spacing: .04em; color: #fdba74; }
+.hero-sub { font-size: 10.5px; font-weight: 600; color: #9ca3af; }
+.hero-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.hero-card { background: var(--sf); border: 1px solid var(--ln); border-radius: 8px; padding: 8px 9px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.hero-card.hero-first { border: 2px solid var(--em); }
+.hero-rank { display: flex; align-items: center; gap: 6px; }
+.hero-score { font-size: 20px; font-weight: 900; color: var(--atl); line-height: 1; font-variant-numeric: tabular-nums; }
+.hero-rank-label { font-size: 9.5px; font-weight: 900; letter-spacing: .04em; color: var(--em); }
+.hero-title { font-size: 13.5px; font-weight: 800; line-height: 1.2; margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 32px; }
+.hero-chips { display: flex; gap: 4px; flex-wrap: wrap; }
+.hero-store { font-size: 10px; font-weight: 800; background: var(--dk); color: #fff; padding: 1.5px 6px; border-radius: 4px; }
+.hero-price { display: flex; align-items: baseline; gap: 5px; flex-wrap: wrap; }
+.hero-now { font-size: 22px; font-weight: 900; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.hero-was { font-size: 11.5px; color: var(--sft); text-decoration: line-through; }
+.hero-pct { font-size: 12px; font-weight: 900; color: #fff; background: var(--inf); padding: 1px 6px; border-radius: 4px; }
+.hero-save { font-size: 11px; font-weight: 700; color: var(--atl); }
+.hero-compare { font-size: 10.5px; font-weight: 600; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hero-shop { margin-top: auto; display: inline-block; text-align: center; background: var(--em); color: #fff; font-size: 11.5px; font-weight: 800; text-decoration: none; border-radius: 6px; padding: 6px 8px; }
 .toolbar { display: flex; flex-direction: column; gap: 4px; }
 .toolbar-row { display: flex; align-items: center; gap: 7px; }
 .search-box { flex: 1; display: flex; align-items: center; gap: 6px; background: var(--sf); border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 0 9px; height: 31px; min-width: 0; }
@@ -68,6 +88,9 @@ body { margin: 0; font: 13px/1.28 -apple-system, BlinkMacSystemFont, "Segoe UI",
   .workspace { grid-template-columns: minmax(0, 1fr); padding: 7px 9px 12px; }
   .filter-rail, .brand-sub { display: none; }
   .masthead-inner { padding: 5px 9px; }
+  .hero-grid { display: flex; overflow-x: auto; }
+  .hero-card { min-width: 208px; }
+  .hero-sub { display: none; }
   .deal-row { grid-template-columns: minmax(0, 1fr); padding: 8px 9px; gap: 5px; }
   .score-col { display: none; }
   .deal-head { flex-wrap: wrap; gap: 4px; }

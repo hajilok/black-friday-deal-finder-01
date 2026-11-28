@@ -15,6 +15,7 @@ export function renderAllPanels(ctx, facets, visible, icons) {
   renderFilterRail(byId('filter-rail'), ctx.state, facets, ctx.categories);
   renderMobileControls(ctx.state, facets, ctx.categories);
   renderActiveChips(byId('active-chips'), ctx.state, visible.length, ctx.deals.length);
+  renderTop5Hero(byId('top5-hero'), ctx.deals, ctx.state);
   renderTrapWatchBar(byId('trap-watch'), ctx.deals, ctx.state);
   renderNewTodayStrip(byId('new-today'), ctx.deals, ctx.state);
   byId('results-count').textContent = `Showing ${visible.length} of ${ctx.deals.length}`;
@@ -97,6 +98,29 @@ export function renderNewTodayStrip(container, allDeals, state) {
     <div class="nt-row">${fresh.map((d) => (
       `<a class="nt-chip" href="#deal/${escapeHtml(d.id)}" title="${escapeHtml(d.title)}"><span class="nt-new">NEW</span><span class="nt-title">${escapeHtml(d.title)}</span><strong class="nt-price">${formatMoney(d.price)}</strong><span class="nt-pct">-${d.listPct}%</span></a>`
     )).join('')}</div>`;
+}
+
+export function renderTop5Hero(container, allDeals, state) {
+  const show = state.verdicts.size === 0 && !state.query.trim() && state.category === 'all' && state.store === 'all' && !state.savedOnly && !state.compareOnly && !state.promoOnly;
+  if (!show) { container.hidden = true; return; }
+  const top5 = [...allDeals].sort((a, b) => b.floorScore - a.floorScore || b.savingsVsList - a.savingsVsList).slice(0, 5);
+  container.hidden = false;
+  container.innerHTML = `<div class="hero-head"><span class="hero-kicker">TODAY'S 5 BEST DEALS — VERIFIED NOV 28</span><span class="hero-sub">Biggest verified drops, ranked by Floor Score</span></div>
+  <div class="hero-grid">${top5.map((d, i) => {
+    const save = d.cashVsStreet > 0 ? d.cashVsStreet : d.savingsVsList;
+    const cmp = d.storeCount >= 2
+      ? `Best of ${d.storeCount}: ${d.sortedOffers.slice(0, 3).map((o) => `${o.store} ${formatMoney(o.netPrice)}`).join(' · ')}`
+      : `Checked ${escapeHtml(d.checkedLabel)}`;
+    return `<article class="hero-card${i === 0 ? ' hero-first' : ''}">
+      <div class="hero-rank"><span class="hero-score">${d.floorScore}</span><span class="hero-rank-label">${i === 0 ? '#1 BEST DEAL' : `#${i + 1}`}</span></div>
+      <h3 class="hero-title">${escapeHtml(d.title)}</h3>
+      <div class="hero-chips"><span class="hero-store">${escapeHtml(d.store)}</span><span class="verdict-pill pill-${d.meta.tone}">${escapeHtml(d.meta.badge)}</span>${d.promoCode ? `<span class="code-pill">CODE: ${escapeHtml(d.promoCode)}</span>` : ''}</div>
+      <div class="hero-price"><span class="hero-now">${formatMoney(d.price)}</span><span class="hero-was">${formatMoney(d.wasPrice)}</span><span class="hero-pct">-${d.listPct}%</span></div>
+      <div class="hero-save">Save ${formatMoney(save)} vs ${formatMoney(d.typicalPrice)} street</div>
+      <div class="hero-compare">${escapeHtml(cmp)}</div>
+      <a class="hero-shop" href="${escapeHtml(d.url)}" target="_blank" rel="noopener">Shop ${escapeHtml(d.store)} ↗</a>
+    </article>`;
+  }).join('')}</div>`;
 }
 
 export function renderTrapWatchBar(container, allDeals, state) {
