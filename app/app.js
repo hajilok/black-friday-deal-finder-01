@@ -45,10 +45,12 @@ export async function openDealAudit(ctx, dealId) {
   const auditMod = await ctx.auditPromise;
   if (location.hash !== `#deal/${deal.id}`) history.replaceState(null, '', `#deal/${deal.id}`);
   auditMod.renderAuditDrawer(document.getElementById('audit-backdrop'), deal, ctx.mods.icons, () => closeDealAudit(ctx));
+  document.body.classList.add('audit-open');
 }
 
 export function closeDealAudit(ctx) {
   ctx.openId = null;
+  document.body.classList.remove('audit-open');
   const el = document.getElementById('audit-backdrop');
   el.hidden = true;
   el.replaceChildren();

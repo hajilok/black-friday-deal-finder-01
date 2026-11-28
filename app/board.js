@@ -109,11 +109,11 @@ export function renderTop5Hero(container, allDeals, state) {
   <div class="hero-grid">${top5.map((d, i) => {
     const save = d.cashVsStreet > 0 ? d.cashVsStreet : d.savingsVsList;
     const cmp = d.storeCount >= 2
-      ? `Best of ${d.storeCount}: ${d.sortedOffers.slice(0, 3).map((o) => `${o.store} ${formatMoney(o.netPrice)}`).join(' · ')}`
+      ? d.sortedOffers.slice(0, 2).map((o) => `${o.store} ${formatMoney(o.netPrice)}`).join(' · ')
       : `Checked ${escapeHtml(d.checkedLabel)}`;
     return `<article class="hero-card${i === 0 ? ' hero-first' : ''}">
       <div class="hero-rank"><span class="hero-score">${d.floorScore}</span><span class="hero-rank-label">${i === 0 ? '#1 BEST DEAL' : `#${i + 1}`}</span></div>
-      <h3 class="hero-title">${escapeHtml(d.title)}</h3>
+      <h3 class="hero-title">${escapeHtml(shortTitle(d.title))}</h3>
       <div class="hero-chips"><span class="hero-store">${escapeHtml(d.store)}</span><span class="verdict-pill pill-${d.meta.tone}">${escapeHtml(d.meta.badge)}</span>${d.promoCode ? `<span class="code-pill">CODE: ${escapeHtml(d.promoCode)}</span>` : ''}</div>
       <div class="hero-price"><span class="hero-now">${formatMoney(d.price)}</span><span class="hero-was">${formatMoney(d.wasPrice)}</span><span class="hero-pct">-${d.listPct}%</span></div>
       <div class="hero-save">Save ${formatMoney(save)} vs street · ${escapeHtml(d.checkedLabel)}</div>
@@ -331,6 +331,11 @@ function renderActiveChips(container, state, shownCount, totalCount) {
     ...chips.map((c) => `<button type="button" class="active-chip" data-remove="${c.key}" data-value="${escapeHtml(c.val)}">${escapeHtml(c.label)} ×</button>`),
     '<button type="button" class="active-chip chip-clear" data-remove="all">Clear</button>',
   ].join('');
+}
+
+function shortTitle(title) {
+  if (title.length <= 38) return title;
+  return title.slice(0, 38).replace(/\s+\S*$/, '');
 }
 
 function renderFacetButton(action, value, label, count, isActive, extra = '') {
